@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "tabonie",
+  "version": "1.0.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2WmPoaYHm7GKoBizI8SKofFnyjup2jZ1HBwb7r0TiC6Y8Pxk679rmpT5cTxyVNhKDklqXsyco6fly6Bzo3vDrwZSnxKbgoXm9T+LYF3xVHPVUiWP+rV/D6D8v25C/NhBpBeIj/NaH84rzs12Px9ImJcdTKX5DTzVQTzmid0Z2ha2NhuPrqm9wrlqkT8kXbWo/Xw+2MAfJdzK0shHD/eLoNWn7JDy/BC3ZT4DYcOpicZsmpf37PakR5gVHnxc5ZY2YdGRXaPQaNBH+pOzD6z6ndN6Gl9XQRk8uzTeerkwKVgjrG5+ySC7G6QDK3rNlpR3KnKD4rLj9R/WuF4NmQ3sUQIDAQAB",
+  "description": "在浏览器中调用 IE 内核打开网页，兼容旧版企业系统、网银与内网平台。",
+  "minimum_chrome_version": "116",
+  "author": "me1dlinger",
+  "homepage_url": "https://github.com/me1dlinger/tabonie",
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "src/pages/popup/index.html",
+    "default_title": "IE 模式",
+    "default_icon": {
+      "16": "assets/icons/icon-16.png",
+      "32": "assets/icons/icon-32.png",
+      "48": "assets/icons/icon-48.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "src/pages/options/index.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "contextMenus",
+    "nativeMessaging"
+  ],
+  "commands": {
+    "toggle-ie": {
+      "suggested_key": {
+        "default": "Alt+Shift+I"
+      },
+      "description": "在当前标签页切换 IE 模式"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "com.me1dlinger.tabonie.host",
+  "description": "tabonie 本地服务：在浏览器页面区域内覆盖 IE 内核窗口",
+  "path": "TabonieHost.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://<占位：由 install.ps1 写入真实扩展ID>/"
+  ]
+}

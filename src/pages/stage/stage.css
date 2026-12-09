@@ -1,0 +1,224 @@
+/**
+ * 舞台页样式
+ *
+ * 布局目标：工具条固定高度，内容区吃掉剩余全部空间；
+ * 全页禁止滚动，宿主覆盖窗口依赖内容区矩形的稳定性。
+ */
+
+/* hidden 必须压过任何 display 声明，否则状态层切换会失效 */
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden; /* 禁止滚动：任何溢出都必须被裁掉而不是出现滚动条 */
+}
+
+.st-root {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+}
+
+/* ---------------------------------------------------------------------------
+ * 顶部工具条
+ * ------------------------------------------------------------------------- */
+
+.st-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--stage-bar-height);
+  padding: 0 var(--space-3);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border); /* 用一条分隔线而不是阴影来划层级 */
+}
+
+.st-bar__id {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+}
+
+/* 工具条标识：只用强调色，不加背景块，避免和地址胶囊抢视觉 */
+.st-bar__logo {
+  display: inline-flex;
+  color: var(--color-accent);
+}
+
+.st-bar__title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  white-space: nowrap;
+}
+
+/* 地址胶囊：撑满中间区域，单行截断，完整地址由 title 悬浮可见 */
+.st-bar__pill {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 28px;
+  padding: 0 var(--space-3);
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.st-bar__actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* ---------------------------------------------------------------------------
+ * 文档模式下拉
+ * ------------------------------------------------------------------------- */
+
+/* 工具条空间寸土寸金：固定窄宽，避免把地址胶囊挤成一条缝 */
+.st-bar__docmode {
+  flex: none;
+}
+
+.st-docmode {
+  width: 110px;
+}
+
+/* 与地址胶囊同高，小号文字，视觉上归属工具条而不是表单 */
+.st-docmode .tab-select__trigger {
+  height: 28px;
+  font-size: var(--text-sm);
+  padding: 0 var(--space-2);
+}
+
+
+/* 刷新反馈：短促的一圈旋转，只作用于图标本身 */
+.st-spin > .tab-icon {
+  animation: st-rotate-once 0.5s var(--ease) 1;
+}
+
+/* ---------------------------------------------------------------------------
+ * 内容区
+ * ------------------------------------------------------------------------- */
+
+/* 宿主覆盖窗口的落点：纯色、不绘制、不参与滚动 */
+.st-canvas {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  background: var(--color-bg);
+}
+
+/* ---------------------------------------------------------------------------
+ * 状态层（加载 / 失败）
+ * ------------------------------------------------------------------------- */
+
+/* 覆盖在内容区上方：接管成功前宿主窗口尚未出现，露出这里不至于白屏突兀 */
+.st-status {
+  position: absolute;
+  top: var(--stage-bar-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: var(--color-bg);
+  text-align: center;
+}
+
+.st-status__icon {
+  display: inline-flex;
+  color: var(--color-text-tertiary);
+}
+
+/* 加载态：只有一个居中提示，不加额外装饰 */
+.st-status--loading {
+  background: var(--color-bg);
+}
+
+/* 失败态：标题与说明贴紧构成一组，重试按钮单独留白 */
+.st-status--fail {
+  gap: var(--space-2);
+  background: var(--color-bg);
+}
+
+.st-status__icon--danger {
+  color: var(--color-danger);
+}
+
+/* 加载态的持续旋转：动画走 transform，不触发布局 */
+.st-status__icon--spin > .tab-icon {
+  animation: st-rotate-loop 0.9s linear infinite;
+}
+
+.st-status__text {
+  margin: 0;
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+}
+
+.st-status__title {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.st-status__hint {
+  margin: 0;
+  max-width: 360px;
+  font-size: var(--text-sm);
+  line-height: var(--leading-base);
+  color: var(--color-text-secondary);
+}
+
+/* 错误说明与重试按钮之间留出呼吸感 */
+.st-status #st-retry {
+  margin-top: var(--space-2);
+}
+
+/* ---------------------------------------------------------------------------
+ * 动画
+ * ------------------------------------------------------------------------- */
+
+@keyframes st-rotate-loop {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes st-rotate-once {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 动效关闭的用户偏好必须被尊重 */
+@media (prefers-reduced-motion: reduce) {
+  .st-spin > .tab-icon,
+  .st-status__icon--spin > .tab-icon {
+    animation: none;
+  }
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>IE 模式</title>
+  <link rel="stylesheet" href="../../ui/tokens.css" />
+  <link rel="stylesheet" href="../../ui/base.css" />
+  <link rel="stylesheet" href="../../ui/components.css" />
+  <link rel="stylesheet" href="stage.css" />
+</head>
+<body>
+  <div class="st-root">
+    <!-- 顶部工具条：只负责标识与控制，真正的渲染发生在宿主覆盖窗口里 -->
+    <header class="st-bar">
+      <div class="st-bar__id">
+        <span class="st-bar__logo" aria-hidden="true"></span>
+        <span class="st-bar__title">IE 模式</span>
+      </div>
+      <!-- 地址胶囊：单行截断，完整地址通过 title 悬浮可见 -->
+      <div class="st-bar__pill tab-truncate" id="st-pill" title=""></div>
+      <!-- 文档模式切换：放在地址胶囊与动作按钮之间，由 stage.js 注入自绘下拉 -->
+      <div class="st-bar__docmode" id="st-docmode-slot"></div>
+      <div class="st-bar__actions">
+        <button type="button" class="tab-btn tab-btn--icon" id="st-reload" aria-label="刷新"></button>
+        <button type="button" class="tab-btn tab-btn--icon" id="st-open" aria-label="在浏览器中打开"></button>
+        <button type="button" class="tab-btn tab-btn--icon" id="st-close" aria-label="关闭"></button>
+      </div>
+    </header>
+
+    <!-- 内容区：宿主覆盖窗口的落点，自身不绘制任何内容 -->
+    <main class="st-canvas" id="st-canvas" aria-hidden="true"></main>
+
+    <!-- 状态层：仅在未接管或失败时显示 -->
+    <div class="st-status st-status--loading" id="st-loading" hidden>
+      <span class="st-status__icon st-status__icon--spin" aria-hidden="true"></span>
+      <p class="st-status__text">正在启动 IE 内核</p>
+    </div>
+
+    <div class="st-status st-status--fail" id="st-fail" hidden>
+      <span class="st-status__icon st-status__icon--danger" id="st-fail-icon" aria-hidden="true"></span>
+      <p class="st-status__title" id="st-fail-title">本地服务不可用</p>
+      <p class="st-status__hint" id="st-fail-hint">请确认本地服务已安装并正在运行</p>
+      <button type="button" class="tab-btn tab-btn--primary" id="st-retry">重试</button>
+    </div>
+  </div>
+
+  <script type="module" src="stage.js"></script>
+</body>
+</html>

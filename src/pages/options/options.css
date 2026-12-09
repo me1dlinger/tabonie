@@ -1,0 +1,321 @@
+/**
+ * 设置页私有样式（op- 前缀）
+ *
+ * 只负责页面布局与页面私有组件；通用控件外观一律来自 ui/components.css。
+ * 全部使用 tokens.css 的设计令牌，无渐变、无 emoji、圆角统一 var(--radius)。
+ */
+
+/* hidden 属性兜底：组件的 display 设置会覆盖浏览器默认隐藏，必须显式压住 */
+[hidden] {
+  display: none !important;
+}
+
+.op-page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 48px 32px 72px;
+}
+
+.op-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.op-title {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+}
+
+.op-header__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+}
+
+.op-header__status {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.op-nav {
+  margin-bottom: var(--space-8);
+}
+
+.op-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* —— 表单行堆叠：字段间距由容器统一控制，分隔线不吃额外边距 —— */
+.op-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.op-stack > .tab-divider {
+  margin: 0;
+}
+
+/* —— 添加规则：输入框 + 实时校验 / 命中预览 —— */
+.op-composer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* 输入框占满剩余宽度，「添加」按钮与输入框同高对齐 */
+.op-composer__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.op-composer__row > .tab-field {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.op-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+}
+
+.op-preview__error {
+  font-size: var(--text-sm);
+  color: var(--color-danger);
+}
+
+.op-preview__pattern {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  word-break: break-all;
+}
+
+.op-preview__line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  font-size: var(--text-sm);
+}
+
+.op-preview__hit {
+  display: inline-flex;
+  flex: none;
+  color: var(--color-success);
+}
+
+.op-preview__miss {
+  display: inline-flex;
+  flex: none;
+  color: var(--color-text-tertiary);
+}
+
+.op-preview__url {
+  flex: 1;
+  min-width: 0;
+}
+
+/* —— 规则列表：与添加区拉开一档间距 —— */
+.op-rule-list {
+  margin-top: var(--space-5);
+}
+
+/* —— 卡片内说明行（排除优先级等业务规则，契约要求必须呈现） —— */
+.op-card-note {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+
+/* —— 预置规则胶囊 —— */
+.op-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.op-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  padding: 7px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  line-height: var(--leading-tight);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+
+.op-pill:hover:not(:disabled) {
+  border-color: var(--color-border-strong);
+}
+
+.op-pill:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.op-pill__label {
+  flex: none;
+  font-weight: var(--weight-medium);
+}
+
+.op-pill__pattern {
+  min-width: 0;
+  max-width: 220px;
+  color: var(--color-text-tertiary);
+  font-size: var(--text-xs);
+}
+
+.op-pill__added-icon {
+  flex: none;
+  color: var(--color-success);
+}
+
+/* —— 本地服务连接状态 —— */
+.op-status {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.op-status__icon {
+  display: inline-flex;
+  flex: none;
+  margin-top: 1px;
+  color: var(--color-text-tertiary);
+}
+
+.op-status__icon--connected {
+  color: var(--color-success);
+}
+
+.op-status__icon--disconnected {
+  color: var(--color-danger);
+}
+
+.op-status__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.op-status__text {
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-tight);
+}
+
+.op-status__detail {
+  font-size: var(--text-sm);
+  word-break: break-all;
+}
+
+.op-status__next {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.op-spin {
+  animation: op-rotate 0.9s linear infinite;
+}
+
+@keyframes op-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* —— 安装步骤 —— */
+.op-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.op-step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.op-step__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+}
+
+.op-step__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+  min-width: 0;
+}
+
+.op-step__title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-tight);
+}
+
+.op-step__command {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 7px 7px 7px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.op-step__command-text {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.op-step__note {
+  font-size: var(--text-sm);
+}
+
+/* —— 关于分区 —— */
+.op-requirement {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+}
+
+/* —— 窄屏收窄页边距，其余布局不变 —— */
+@media (max-width: 640px) {
+  .op-page {
+    padding: 32px 16px 56px;
+  }
+}

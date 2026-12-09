@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IE 模式</title>
+  <!-- 顺序固定：令牌 → 基础 → 组件 → 页面私有，保证私有样式可覆盖组件默认值 -->
+  <link rel="stylesheet" href="../../ui/tokens.css" />
+  <link rel="stylesheet" href="../../ui/base.css" />
+  <link rel="stylesheet" href="../../ui/components.css" />
+  <link rel="stylesheet" href="popup.css" />
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <div class="pp-root">
+
+    <!-- 1. 头部：应用标识 + 标题 + 设置入口 -->
+    <header class="pp-header">
+      <span id="pp-mark" class="pp-header__mark" aria-hidden="true"></span>
+      <h1 class="pp-header__title">IE 模式</h1>
+      <button id="pp-settings-btn" class="tab-btn tab-btn--icon tab-btn--ghost" type="button" aria-label="设置" title="设置"></button>
+    </header>
+
+    <main id="pp-main" class="pp-main tab-scroll">
+
+      <!-- 2. 当前页面块 -->
+      <section class="pp-page" aria-label="当前页面">
+        <img id="pp-favicon" class="pp-page__icon" alt="" width="16" height="16" hidden />
+        <span id="pp-favicon-fallback" class="pp-page__icon" aria-hidden="true"></span>
+        <div class="pp-page__info">
+          <p id="pp-title" class="pp-page__title tab-truncate"></p>
+          <p id="pp-url" class="pp-page__url tab-truncate tab-mono"></p>
+        </div>
+        <button id="pp-copy-btn" class="tab-btn tab-btn--icon tab-btn--ghost" type="button" aria-label="复制地址" title="复制地址"></button>
+      </section>
+
+      <!-- 3. 主操作 -->
+      <div class="pp-action">
+        <button id="pp-open-btn" class="tab-btn tab-btn--primary tab-btn--block" type="button"></button>
+        <p id="pp-open-hint" class="pp-action__hint tab-muted" hidden></p>
+      </div>
+
+      <!-- 4. 站点自动规则行（开关由脚本创建） -->
+      <div id="pp-site-row" class="pp-row" hidden></div>
+
+      <!-- 5. 本地服务状态行（仅在未连接时出现） -->
+      <div id="pp-host-row" class="pp-host" hidden>
+        <span id="pp-host-icon" class="pp-host__icon" aria-hidden="true"></span>
+        <p class="pp-host__text">本地服务未连接</p>
+        <button id="pp-host-settings-btn" class="tab-btn tab-btn--ghost tab-btn--sm" type="button">去设置</button>
+      </div>
+
+      <!-- 6. 最近使用 -->
+      <section id="pp-history" class="pp-history" hidden>
+        <h2 class="pp-history__title">最近使用</h2>
+        <div id="pp-history-list" class="tab-list"></div>
+      </section>
+
+    </main>
+
+    <!-- 7. 底部：版本号（设置入口在头部，避免同一入口出现两次） -->
+    <footer class="pp-footer">
+      <span id="pp-version" class="pp-footer__version tab-muted tab-mono"></span>
+    </footer>
+
+  </div>
+</body>
+</html>

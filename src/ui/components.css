@@ -1,0 +1,836 @@
+/**
+ * 组件外观
+ *
+ * 全部自绘：不使用任何原生控件外观（下拉、弹窗、开关、输入框一律重画）。
+ * 视觉规则：
+ *  - 圆角只有 --radius；例外仅限开关滑块、胶囊徽标、纯图标按钮（--radius-full）。
+ *  - 无渐变、无重阴影；层次只靠明度差、细边框与 --shadow-1/--shadow-2。
+ *  - 动效只用 --dur-fast / --dur-base + --ease，短促克制。
+ */
+
+/* ===================== 卡片 ===================== */
+
+.tab-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.tab-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+
+/* 头部只在后面还有内容时才画分隔线 */
+.tab-card__head:not(:last-child) {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tab-card__title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.tab-card__extra {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  color: var(--color-text-secondary);
+}
+
+.tab-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+/* ===================== 按钮 ===================== */
+
+.tab-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--control-height);
+  padding: 0 var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    opacity var(--dur-fast) var(--ease);
+}
+
+/* 纯文本按钮的悬停反馈，克制到只提亮一档底色 */
+.tab-btn:not(:disabled):hover {
+  background: var(--color-surface);
+}
+
+.tab-btn:not(:disabled):active {
+  background: var(--color-surface-sunken);
+}
+
+.tab-btn:disabled {
+  opacity: 0.4;
+}
+
+.tab-btn--primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.tab-btn--primary:not(:disabled):hover {
+  background: var(--color-accent-hover);
+}
+
+.tab-btn--primary:not(:disabled):active {
+  background: var(--color-accent-hover);
+  opacity: 0.85;
+}
+
+.tab-btn--ghost {
+  border-color: var(--color-border);
+  background: var(--color-bg);
+}
+
+.tab-btn--ghost:not(:disabled):hover {
+  background: var(--color-surface);
+}
+
+.tab-btn--ghost:not(:disabled):active {
+  background: var(--color-surface-sunken);
+}
+
+/* 破坏性操作用实底红，绝不与强调色混用 */
+.tab-btn--danger {
+  background: var(--color-danger);
+  color: var(--color-on-accent);
+}
+
+/* 基类的悬停/按压底色会在同优先级下渗入实底变体，这里显式压回自身颜色 */
+.tab-btn--danger:not(:disabled):hover {
+  background: var(--color-danger);
+  opacity: 0.9;
+}
+
+.tab-btn--danger:not(:disabled):active {
+  background: var(--color-danger);
+  opacity: 0.8;
+}
+
+/*
+ * 行内的删除图标按钮：实底红圆块在列表里太重，会压过内容。
+ * 只保留红色图标，悬停时给一层极淡的红色底——危险语义仍在，视觉重量回到内容上。
+ */
+.tab-btn--icon.tab-btn--danger {
+  background: transparent;
+  color: var(--color-danger);
+}
+
+.tab-btn--icon.tab-btn--danger:not(:disabled):hover {
+  background: var(--color-danger-soft);
+  opacity: 1;
+}
+
+.tab-btn--icon.tab-btn--danger:not(:disabled):active {
+  background: var(--color-danger-soft);
+  opacity: 1;
+}
+
+.tab-btn--block {
+  display: flex;
+  width: 100%;
+}
+
+/* 纯图标按钮做成圆形，是 --radius-full 的三个例外之一 */
+.tab-btn--icon {
+  width: var(--control-height);
+  padding: 0;
+  border-radius: var(--radius-full);
+}
+
+.tab-btn--sm {
+  height: 26px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.tab-btn--icon.tab-btn--sm {
+  width: 26px;
+}
+
+/* ===================== 开关 ===================== */
+
+/*
+ * 自绘轨道 + 滑块；原生语义由 button + role="switch" 承担，
+ * Space / Enter 会触发 button 的 click，键盘可用性免费获得。
+ */
+.tab-switch {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  cursor: pointer;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.tab-switch:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.tab-switch__track {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-sunken);
+  transition: background-color var(--dur-base) var(--ease);
+}
+
+.tab-switch[aria-checked="true"] .tab-switch__track {
+  background: var(--color-accent);
+}
+
+.tab-switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-1);
+  transition: transform var(--dur-base) var(--ease);
+}
+
+.tab-switch[aria-checked="true"] .tab-switch__thumb {
+  transform: translateX(16px);
+}
+
+/* ===================== 表单行 ===================== */
+
+.tab-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.tab-field__label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+
+/* 单行字段：标签在左、控件在右。开关这类没有固有宽度的控件必须用这一种，
+   否则会悬在标签左下方、失去对齐基准。 */
+.tab-field--inline {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--control-height);
+}
+
+.tab-field--inline .tab-field__label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tab-field__hint {
+  font-size: var(--text-sm);
+  line-height: var(--leading-base);
+  color: var(--color-text-secondary);
+}
+
+.tab-field__error {
+  font-size: var(--text-sm);
+  line-height: var(--leading-base);
+  color: var(--color-danger);
+}
+
+/* 没有错误文案时彻底不占位，表单高度保持稳定靠 wrap 的高度本身 */
+.tab-field__error:empty {
+  display: none;
+}
+
+/* ===================== 文本框 ===================== */
+
+/*
+ * 边框与焦点环画在外层容器上，原生 input 透明化只负责文字，
+ * 这样光标、选中、无障碍全部保留原生行为。
+ */
+.tab-input__wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--control-height);
+  padding: 0 var(--space-3);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+
+.tab-input__wrap:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.tab-input__wrap[data-invalid] {
+  border-color: var(--color-danger);
+}
+
+.tab-input__wrap[data-invalid]:focus-within {
+  box-shadow: 0 0 0 3px var(--color-danger-soft);
+}
+
+.tab-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--text-base);
+  outline: none;
+}
+
+/* 焦点反馈已由外层 wrap 承担，input 自身不再画焦点环 */
+.tab-input:focus-visible {
+  outline: none;
+}
+
+.tab-input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.tab-input__suffix {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-tertiary);
+}
+
+/* 清除按钮缩小为输入框内的小圆形图标按钮 */
+.tab-input__suffix .tab-btn--icon {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  color: var(--color-text-tertiary);
+}
+
+.tab-input__suffix .tab-btn--icon:hover {
+  background: var(--color-surface-sunken);
+  color: var(--color-text-secondary);
+}
+
+/* ===================== 下拉选择 ===================== */
+
+.tab-select {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+}
+
+.tab-select__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+  height: var(--control-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--text-base);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+
+.tab-select__trigger:hover {
+  border-color: var(--color-border-strong);
+}
+
+/* 展开状态给一圈软焦点光，与文本框的 focus-within 语言一致 */
+.tab-select__trigger[aria-expanded="true"] {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+/* 占位态降级为三级文字色，暗示尚未选择 */
+.tab-select__trigger[data-placeholder] {
+  color: var(--color-text-tertiary);
+}
+
+/* 纯 CSS 折角箭头：只作为装饰，不进入无障碍树 */
+.tab-select__trigger::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-1px);
+}
+
+/*
+ * 浮层菜单 fixed 定位并挂在 body 下（JS 控制），
+ * 避免被卡片、overflow 容器或变换中的祖先裁切。
+ */
+.tab-select__menu {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 100px;
+  max-width: 280px;
+  padding: var(--space-1);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-2);
+  animation: tab-pop-in var(--dur-fast) var(--ease);
+}
+
+.tab-select__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 30px;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  font-size: var(--text-base);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* 键盘 / 悬停游走时的“预选中”底色 */
+.tab-select__option[data-active] {
+  background: var(--color-surface);
+}
+
+.tab-select__option[aria-selected="true"] {
+  color: var(--color-accent);
+  font-weight: var(--weight-medium);
+}
+
+/* ===================== 分段控件 ===================== */
+
+.tab-segmented {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  padding: 2px;
+  border-radius: var(--radius);
+  background: var(--color-surface-sunken);
+}
+
+/* 自绘滑块指示器：白色浮块盖在浅灰轨道上，靠 --shadow-1 提供一层极轻的浮起感 */
+.tab-segmented__thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  width: 0;
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-1);
+  transition:
+    transform var(--dur-base) var(--ease),
+    width var(--dur-base) var(--ease);
+}
+
+.tab-segmented__item {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  flex: 1 1 auto;
+  height: 28px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.tab-segmented__item:hover {
+  color: var(--color-text);
+}
+
+.tab-segmented__item[aria-selected="true"] {
+  color: var(--color-text);
+}
+
+/* ===================== 徽标（胶囊） ===================== */
+
+.tab-badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 100%;
+  height: 20px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.tab-badge--neutral {
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+}
+
+.tab-badge--accent {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.tab-badge--success {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.tab-badge--danger {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.tab-badge--warning {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+/* ===================== 空状态 ===================== */
+
+.tab-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-7) var(--space-4);
+  text-align: center;
+}
+
+.tab-empty__icon {
+  display: flex;
+  color: var(--color-text-tertiary);
+}
+
+/* 空状态图标放大一档，作为视觉锚点 */
+.tab-empty__icon .tab-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.tab-empty__text {
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+
+.tab-empty__hint {
+  font-size: var(--text-sm);
+  line-height: var(--leading-base);
+  color: var(--color-text-secondary);
+}
+
+/* ===================== 列表 ===================== */
+
+.tab-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tab-list__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+/* 悬停用 sunken 而不是 surface：卡片底本身就是 surface，避免反馈消失 */
+.tab-list__row:hover {
+  background: var(--color-surface-sunken);
+}
+
+.tab-list__row + .tab-list__row {
+  border-top: 1px solid var(--color-border);
+}
+
+.tab-list__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tab-list__title {
+  font-size: var(--text-base);
+  line-height: var(--leading-tight);
+  color: var(--color-text);
+}
+
+.tab-list__meta {
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+  color: var(--color-text-secondary);
+}
+
+.tab-list__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-secondary);
+}
+
+/* ===================== 提示气泡 ===================== */
+
+/*
+ * 反色气泡：浅色模式深底白字，深色模式自动互换，
+ * 无需为提示单独维护一套配色。
+ */
+.tab-tooltip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1500;
+  max-width: 260px;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+  word-break: break-word;
+  box-shadow: var(--shadow-1);
+  pointer-events: none;
+  animation: tab-fade-in var(--dur-fast) var(--ease);
+}
+
+/* ===================== Toast ===================== */
+
+/* 单例堆叠容器：固定在视口底部居中，指针事件穿透 */
+.tab-toast-stack {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-5);
+  z-index: 1600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* 与提示气泡同一套反色语言 */
+.tab-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: min(320px, calc(100vw - 32px));
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: var(--text-sm);
+  line-height: var(--leading-tight);
+  box-shadow: var(--shadow-2);
+  animation: tab-toast-in var(--dur-base) var(--ease);
+}
+
+.tab-toast[data-leaving] {
+  animation: tab-toast-out var(--dur-fast) var(--ease) forwards;
+}
+
+/* 用色点区分语气，替代彩色底色，保持整体克制 */
+.tab-toast--success::before,
+.tab-toast--danger::before,
+.tab-toast--info::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+}
+
+.tab-toast--success::before {
+  background: var(--color-success);
+}
+
+.tab-toast--danger::before {
+  background: var(--color-danger);
+}
+
+.tab-toast--info::before {
+  background: var(--color-accent);
+}
+
+/* ===================== 确认弹窗 ===================== */
+
+.tab-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(4px);
+  animation: tab-fade-in var(--dur-fast) var(--ease);
+}
+
+.tab-dialog-backdrop[data-leaving] {
+  animation: tab-fade-out var(--dur-fast) var(--ease) forwards;
+}
+
+.tab-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 320px;
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-2);
+  animation: tab-pop-in var(--dur-base) var(--ease);
+}
+
+.tab-dialog__title {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  text-align: center;
+}
+
+.tab-dialog__desc {
+  font-size: var(--text-sm);
+  line-height: var(--leading-base);
+  color: var(--color-text-secondary);
+  text-align: center;
+  white-space: pre-line;
+}
+
+.tab-dialog__desc:empty {
+  display: none;
+}
+
+.tab-dialog__actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* 两个操作平分宽度，主操作在右，符合确认类弹窗的阅读习惯 */
+.tab-dialog__actions .tab-btn {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* ===================== 关键帧 ===================== */
+
+@keyframes tab-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tab-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes tab-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tab-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tab-toast-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

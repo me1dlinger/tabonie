@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>弹窗目标页</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 32px;
+        font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif;
+        background: #ffffff;
+        color: #1d1d1f;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: 18px;
+      }
+      p {
+        margin: 0 0 8px;
+        font-size: 14px;
+        color: #6e6e73;
+        word-break: break-all;
+      }
+      code {
+        font-family: Consolas, monospace;
+        color: #1d1d1f;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>弹窗目标页已打开</h1>
+    <p>这个页面由 IE 内核在一个新的覆盖窗口里渲染。</p>
+    <p>共享到的 cookie：<code id="cookie">（读取中）</code></p>
+    <script>
+      // 把当前文档可见的 cookie 回传给测试服务器：
+      // 只要新窗口与旧窗口共享 Windows 级 cookie 存储，这里就能读到登录态 cookie。
+      (function () {
+        var value = "";
+        try {
+          value = document.cookie || "";
+        } catch (error) {
+          value = "读取失败";
+        }
+        document.getElementById("cookie").textContent = value || "（空）";
+        var probe = new Image();
+        probe.src = "/report?cookie=" + encodeURIComponent(value) + "&url=" + encodeURIComponent(location.href);
+      })();
+    </script>
+  </body>
+</html>

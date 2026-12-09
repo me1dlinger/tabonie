@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>设置</title>
+    <!-- 顺序固定：令牌 → 基础 → 组件（均为 ui-kit 交付物），页面样式最后 -->
+    <link rel="stylesheet" href="../../ui/tokens.css" />
+    <link rel="stylesheet" href="../../ui/base.css" />
+    <link rel="stylesheet" href="../../ui/components.css" />
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <main class="op-page">
+      <header class="op-header">
+        <h1 class="op-title">设置</h1>
+        <!-- 右上角：主题切换按钮（只有图标，点击循环三档）+ 服务状态徽标 -->
+        <div class="op-header__tools">
+          <button id="op-theme-btn" class="tab-btn tab-btn--icon tab-btn--ghost" type="button"></button>
+          <!-- 服务状态徽标：内容由脚本按真实检测结果填充，初始留空不虚构状态 -->
+          <div class="op-header__status" id="op-host-badge"></div>
+        </div>
+      </header>
+      <!-- 分区导航由 createSegmented 挂载 -->
+      <nav class="op-nav" id="op-nav" aria-label="设置分区"></nav>
+      <section class="op-section" id="op-section-general" hidden></section>
+      <section class="op-section" id="op-section-rules" hidden></section>
+      <section class="op-section" id="op-section-host" hidden></section>
+      <section class="op-section" id="op-section-about" hidden></section>
+    </main>
+    <script type="module" src="./options.js"></script>
+  </body>
+</html>

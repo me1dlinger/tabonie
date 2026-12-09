@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>IE 弹窗测试</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 32px;
+        font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif;
+        background: #ffffff;
+        color: #1d1d1f;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: 18px;
+      }
+      p {
+        margin: 0 0 12px;
+        font-size: 14px;
+        color: #6e6e73;
+      }
+      a,
+      button {
+        display: inline-block;
+        margin: 8px 12px 8px 0;
+        padding: 8px 16px;
+        border: 1px solid #007aff;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #007aff;
+        font-size: 14px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>IE 弹窗测试页</h1>
+    <p>下面两种入口都会触发 IE 的新窗口请求，用来验证宿主是否正确交给扩展开新标签页。</p>
+    <a href="/popup-target.html" target="_blank">target=_blank 链接</a>
+    <button type="button" onclick="window.open('/popup-target.html', '_blank')">window.open 按钮</button>
+    <p id="status"></p>
+    <script>
+      // 纯自动触发，便于自动化验证：页面加载后 1.5 秒自行打开一个子窗口。
+      // 手动测试时可以删掉这段，改用上面的链接与按钮。
+      window.setTimeout(function () {
+        try {
+          window.open("/popup-target.html", "_blank");
+          document.getElementById("status").textContent = "已触发 window.open";
+        } catch (error) {
+          document.getElementById("status").textContent = "触发失败";
+        }
+      }, 1500);
+    </script>
+  </body>
+</html>

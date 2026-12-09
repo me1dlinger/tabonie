@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  tabonie 本地宿主的 Win32 清单。
+
+  DPI 感知是整个覆盖层定位的根基：
+  - 进程声明为 PerMonitorV2 后，Win32 坐标 API（GetWindowRect / SetWindowPos）
+    按物理像素工作，与扩展下发的「DIP × scale」换算规则严格一致；
+  - 缺了它，高 DPI 屏幕上系统会对本进程做 DPI 虚拟化（坐标被自动缩放），
+    覆盖窗口会整体错位、出现模糊边缘，无法与浏览器内容区严丝合缝。
+  - 宿主窗口的定位完全由扩展下发的物理矩形驱动，不依赖 WinForms 的
+    自动 DPI 缩放布局，因此无需 app.config 参与。
+-->
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+  <assemblyIdentity type="win32" name="TabonieHost" version="1.0.0.0"/>
+  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
+    <security>
+      <requestedPrivileges>
+        <requestedExecutionLevel level="asInvoker" uiAccess="false"/>
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+  <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+    <application>
+      <!-- Windows 10 / 11 -->
+      <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"/>
+    </application>
+  </compatibility>
+  <asmv3:application xmlns:asmv3="urn:schemas-microsoft-com:asm.v3">
+    <asmv3:windowsSettings>
+      <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/pm</dpiAware>
+      <dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2</dpiAwareness>
+    </asmv3:windowsSettings>
+  </asmv3:application>
+</assembly>

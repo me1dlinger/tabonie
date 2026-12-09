@@ -1,0 +1,28 @@
+# 构建产物
+native/*.exe
+native/*.pdb
+native/obj/
+native/bin/
+
+# 依赖与工具
+node_modules/
+package-lock.json
+.codefree/
+
+# 编辑器与系统
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# 本地工作文档，不入库
+AGENTS.md
+docs/contracts.md
+scripts
+
+# 临时文件
+dist/
+.scratch/
+*.log
+*.tmp
+native/host-manifest.generated.json

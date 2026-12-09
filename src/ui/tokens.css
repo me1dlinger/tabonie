@@ -1,0 +1,174 @@
+/**
+ * 设计令牌
+ *
+ * 令牌是全部页面与组件唯一允许使用的视觉取值来源：
+ * 页面 CSS 不得出现硬编码颜色、圆角、时长的“魔法值”，保证换肤一致。
+ *
+ * 主题策略：
+ *  - 浅色写在 :root（默认方案）；
+ *  - 深色写在 @media (prefers-color-scheme: dark) 的 :root；
+ *  - html[data-theme="light"] / html[data-theme="dark"] 手动覆盖，
+ *    两块取值必须与对应方案逐字一致，且书写在媒体查询之后，
+ *    依赖更高的优先级压过系统偏好。
+ *
+ * 全局禁止渐变与 emoji，因此所有层次感只靠明度差、细边框与极轻阴影表达。
+ */
+
+:root {
+  /* ---------- 字体 ---------- */
+  /* Windows 优先 Segoe UI + 微软雅黑，兼容 macOS 回退 */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei UI",
+    "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Courier New", monospace;
+
+  /* ---------- 字号（克制：正文 13，辅助 12，最小 11） ---------- */
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-md: 15px;
+  --text-lg: 17px;
+  --text-xl: 22px;
+
+  /* ---------- 字重 ---------- */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* ---------- 行高 ---------- */
+  --leading-tight: 1.25;
+  --leading-base: 1.5;
+
+  /* ---------- 间距（4px 栅格） ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+
+  /* ---------- 圆角（全局唯一值；胶囊/圆形例外用 --radius-full） ---------- */
+  --radius: 12px;
+  --radius-full: 999px;
+
+  /* ---------- 控件高度 ---------- */
+  --control-height: 32px;
+  --control-height-lg: 38px;
+
+  /* ---------- 动效（短促、不夸张） ---------- */
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---------- 舞台页工具条 ---------- */
+  --stage-bar-height: 44px;
+
+  /* ---------- 浅色方案（默认） ---------- */
+  color-scheme: light;
+  --color-bg: #ffffff;
+  --color-surface: #f5f5f7;
+  --color-surface-raised: #ffffff;
+  --color-surface-sunken: #e8e8ed;
+  --color-text: #1d1d1f;
+  --color-text-secondary: #6e6e73;
+  --color-text-tertiary: #aeaeb2;
+  --color-accent: #007aff;
+  --color-accent-hover: #0066d6;
+  --color-accent-soft: rgba(0, 122, 255, 0.1);
+  --color-on-accent: #ffffff;
+  --color-success: #34c759;
+  --color-success-soft: rgba(52, 199, 89, 0.12);
+  --color-warning: #ff9500;
+  --color-warning-soft: rgba(255, 149, 0, 0.12);
+  --color-danger: #ff3b30;
+  --color-danger-soft: rgba(255, 59, 48, 0.1);
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-border-strong: rgba(0, 0, 0, 0.16);
+  --color-focus-ring: rgba(0, 122, 255, 0.5);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- 深色方案（跟随系统） ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-bg: #1c1c1e;
+    --color-surface: #2c2c2e;
+    --color-surface-raised: #323234;
+    --color-surface-sunken: #242426;
+    --color-text: #f5f5f7;
+    --color-text-secondary: #98989d;
+    --color-text-tertiary: #636366;
+    --color-accent: #0a84ff;
+    --color-accent-hover: #3395ff;
+    --color-accent-soft: rgba(10, 132, 255, 0.2);
+    --color-on-accent: #ffffff;
+    --color-success: #30d158;
+    --color-success-soft: rgba(48, 209, 88, 0.16);
+    --color-warning: #ff9f0a;
+    --color-warning-soft: rgba(255, 159, 10, 0.16);
+    --color-danger: #ff453a;
+    --color-danger-soft: rgba(255, 69, 58, 0.16);
+    --color-border: rgba(255, 255, 255, 0.12);
+    --color-border-strong: rgba(255, 255, 255, 0.24);
+    --color-focus-ring: rgba(10, 132, 255, 0.6);
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ---------- 手动覆盖：浅色（与 :root 浅色方案逐字一致） ---------- */
+html[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #ffffff;
+  --color-surface: #f5f5f7;
+  --color-surface-raised: #ffffff;
+  --color-surface-sunken: #e8e8ed;
+  --color-text: #1d1d1f;
+  --color-text-secondary: #6e6e73;
+  --color-text-tertiary: #aeaeb2;
+  --color-accent: #007aff;
+  --color-accent-hover: #0066d6;
+  --color-accent-soft: rgba(0, 122, 255, 0.1);
+  --color-on-accent: #ffffff;
+  --color-success: #34c759;
+  --color-success-soft: rgba(52, 199, 89, 0.12);
+  --color-warning: #ff9500;
+  --color-warning-soft: rgba(255, 149, 0, 0.12);
+  --color-danger: #ff3b30;
+  --color-danger-soft: rgba(255, 59, 48, 0.1);
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-border-strong: rgba(0, 0, 0, 0.16);
+  --color-focus-ring: rgba(0, 122, 255, 0.5);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- 手动覆盖：深色（与媒体查询深色方案逐字一致） ---------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #1c1c1e;
+  --color-surface: #2c2c2e;
+  --color-surface-raised: #323234;
+  --color-surface-sunken: #242426;
+  --color-text: #f5f5f7;
+  --color-text-secondary: #98989d;
+  --color-text-tertiary: #636366;
+  --color-accent: #0a84ff;
+  --color-accent-hover: #3395ff;
+  --color-accent-soft: rgba(10, 132, 255, 0.2);
+  --color-on-accent: #ffffff;
+  --color-success: #30d158;
+  --color-success-soft: rgba(48, 209, 88, 0.16);
+  --color-warning: #ff9f0a;
+  --color-warning-soft: rgba(255, 159, 10, 0.16);
+  --color-danger: #ff453a;
+  --color-danger-soft: rgba(255, 69, 58, 0.16);
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-border-strong: rgba(255, 255, 255, 0.24);
+  --color-focus-ring: rgba(10, 132, 255, 0.6);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.5);
+}

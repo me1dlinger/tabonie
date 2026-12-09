@@ -1,0 +1,265 @@
+/**
+ * 弹窗私有样式
+ *
+ * 只负责布局与页面私有元素（.pp-*）；
+ * 颜色、圆角、间距、动效一律取自 tokens.css 的设计令牌，不出现字面量渐变与手写圆角值。
+ */
+
+/* 尺寸契约：宽 380px，高自适应且不超过 560px */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 380px;
+  overflow: hidden;
+}
+
+body {
+  max-height: 560px;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+}
+
+.pp-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 560px;
+  width: 100%;
+}
+
+/* ---------------------------------------------------------------------------
+ * 1. 头部
+ * ------------------------------------------------------------------------- */
+
+.pp-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+
+.pp-header__mark {
+  display: inline-flex;
+  color: var(--color-accent);
+}
+
+.pp-header__title {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  /* 标题居左、设置按钮推到最右，中间留白即可，不需要占位元素 */
+  flex: 1;
+}
+
+/* ---------------------------------------------------------------------------
+ * 主内容：仅在超出时滚动
+ * ------------------------------------------------------------------------- */
+
+.pp-main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. 当前页面块
+ * ------------------------------------------------------------------------- */
+
+.pp-page {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.pp-page__icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+}
+
+.pp-page__icon img {
+  width: 16px;
+  height: 16px;
+  /* 站点图标形态各异，去掉可能出现的内建占位边框 */
+  border: none;
+}
+
+.pp-page__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.pp-page__title {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-tight);
+}
+
+.pp-page__url {
+  margin: 2px 0 0;
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+  color: var(--color-text-secondary);
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. 主操作
+ * ------------------------------------------------------------------------- */
+
+.pp-action {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pp-action__hint {
+  margin: 0;
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------------------
+ * 4 / 5. 站点规则行与本地服务状态行
+ * ------------------------------------------------------------------------- */
+
+.pp-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control-height);
+}
+
+.pp-row__label {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-base);
+}
+
+.pp-row__control {
+  flex: none;
+}
+
+.pp-host {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-warning-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.pp-host__icon {
+  flex: none;
+  display: inline-flex;
+  color: var(--color-warning);
+}
+
+.pp-host__text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+/* ---------------------------------------------------------------------------
+ * 6. 最近使用
+ * ------------------------------------------------------------------------- */
+
+.pp-history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pp-history__title {
+  margin: 0;
+  padding: 0 var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-secondary);
+  /* 分组标题仅起导航作用，不占据大层级 */
+  text-transform: none;
+}
+
+.pp-history-row {
+  /* 列表行用 button 实现（整行可点），这里重置原生外观交给组件层 */
+  appearance: none;
+  background: none;
+  border: none;
+  padding: var(--space-2) var(--space-2);
+  margin: 0;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.pp-history-row:hover,
+.pp-history-row:focus-visible {
+  background: var(--color-surface);
+}
+
+.pp-history-row:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.pp-history-row .tab-list__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.pp-history-row .tab-list__title {
+  display: block;
+  font-size: var(--text-sm);
+  line-height: var(--leading-tight);
+}
+
+.pp-history-row .tab-list__meta {
+  flex: none;
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+}
+
+/* ---------------------------------------------------------------------------
+ * 7. 底部
+ * ------------------------------------------------------------------------- */
+
+.pp-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.pp-footer__version {
+  margin-left: auto;
+  font-size: var(--text-xs);
+}
