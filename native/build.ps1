@@ -1,4 +1,4 @@
-# build.ps1 —— 编译 tabonie 本地宿主
+﻿# build.ps1 —— 编译 tabonie 本地宿主
 #
 # 用法：pwsh -File build.ps1
 # 产物：本目录下的 TabonieHost.exe（编译产物不出本目录，无需提交仓库）。

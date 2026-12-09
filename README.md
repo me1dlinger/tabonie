@@ -33,41 +33,25 @@ IE 模式依赖 Windows 自带的 Trident 内核，因此本项目只能在 Wind
 
 ## 安装
 
-### 1. 准备本地服务
+### 1. 安装扩展
 
-两种方式任选其一：
+从 [Releases](https://github.com/me1dlinger/tabonie/releases) 下载 `tabonie-xxx.zip` 安装到浏览器
 
-**用预编译包（推荐）**：从 [Releases](https://github.com/me1dlinger/tabonie/releases) 下载
-`tabonie-host-1.0.0.zip`，解压到任意目录（例如 `C:\tabonie-host`），包内已含
-`TabonieHost.exe` 与 `install.ps1`，直接跳到第 3 步。
+### 2. 安装本地服务
 
-**从源码编译**：
+从 [Releases](https://github.com/me1dlinger/tabonie/releases) 下载 `tabonie-host-xxx.zip`，
+解压到任意目录，然后**双击解压目录里的 `安装.cmd`**。
 
-```powershell
-pwsh -File native/build.ps1
-```
+脚本会把宿主注册到当前用户（Chrome、Edge、Chromium 三处），无需管理员权限，
+也无需任何参数或输入。脚本已内置扩展 ID。
 
-编译产物为 `native/TabonieHost.exe`，只依赖系统自带的 `csc.exe`（.NET Framework 4.x）。
+从源码使用同理：在 `native/` 目录双击 `安装.cmd`；若目录里还没有
+`TabonieHost.exe`，脚本会自动调用 `build.ps1` 编译（只依赖系统自带的
+.NET Framework 4.x）。
 
-### 2. 加载扩展
+### 3. 重启浏览器
 
-1. 打开 `chrome://extensions/`
-2. 开启右上角「开发者模式」
-3. 点击「加载已解压的扩展程序」，选择本仓库根目录
-
-扩展 ID 由 `manifest.json` 里的 `key` 固定，恒为 `kjglbocjhgdcpjobifiplnefbbemiioo`，
-不随目录位置变化，因此下一步可以直接照抄。
-
-### 3. 注册本地服务
-
-在**本地服务所在目录**（源码编译时是 `native/`，预编译包是其解压目录）执行：
-
-```powershell
-pwsh -File install.ps1 -ExtensionId kjglbocjhgdcpjobifiplnefbbemiioo
-```
-
-脚本会在同目录生成 `host-manifest.generated.json`（写入真实扩展 ID 与本机绝对路径），
-并在当前用户下为 Chrome、Edge、Chromium 注册宿主。完成后重启浏览器。
+完全退出浏览器进程（任务管理器里确认没有残留），再重新打开。
 
 ---
 

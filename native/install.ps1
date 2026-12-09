@@ -1,18 +1,21 @@
-# install.ps1 —— 注册 tabonie 本地宿主
+﻿# install.ps1 —— 注册 tabonie 本地宿主
 #
-# 用法：pwsh -File install.ps1 -ExtensionId <扩展ID>
+# 用法：直接运行即可，无需参数。
+#   双击同目录的 安装.cmd（推荐，自动绕过执行策略）
+#   或：powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1
+#
+# 扩展 ID 已按 manifest.json 的 key 固定下来，所以这里写成默认值：
+# 无论扩展是拖 zip 装、加载已解压还是换目录，ID 都不变，不需要人工查。
 #
 # 做四件事（全部写入当前用户 HKCU，无需管理员权限）：
 # 1. 基于 host-manifest.json 模板生成 host-manifest.generated.json
-#    （写入真实扩展 ID 与本机 exe 绝对路径，模板本身保持干净、可直接入库）；
+#    （写入扩展 ID 与本机 exe 绝对路径，模板本身保持干净、可直接入库）；
 # 2. 在 Chrome 的 NativeMessagingHosts 下注册生成清单的绝对路径；
 # 3. 在 Edge / Chromium 的同一位置各注册一份；
 # 4. 写入 FEATURE_BROWSER_EMULATION，让 Trident 以 IE11 边缘模式渲染页面。
-#
-# 每一步写注册表 / 写文件之前都会先打印将要写入的键与值。
 
 param(
-    [string]$ExtensionId = ""
+    [string]$ExtensionId = "kjglbocjhgdcpjobifiplnefbbemiioo"
 )
 
 $ErrorActionPreference = "Stop"
@@ -23,19 +26,14 @@ $manifestPath = Join-Path $root "host-manifest.generated.json"
 $exePath = Join-Path $root "TabonieHost.exe"
 
 if (-not (Test-Path $exePath)) {
-    throw "未找到 TabonieHost.exe，请先运行：pwsh -File build.ps1"
+    throw "未找到 TabonieHost.exe，请先运行同目录的 build.ps1（或双击 安装.cmd）"
 }
 if (-not (Test-Path $templatePath)) {
     throw "未找到 host-manifest.json 模板"
 }
 
 if ([string]::IsNullOrWhiteSpace($ExtensionId)) {
-    Write-Host "缺少扩展 ID。获取方式："
-    Write-Host "  1. 打开浏览器，地址栏输入 chrome://extensions（Edge 为 edge://extensions）"
-    Write-Host "  2. 打开「开发者模式」"
-    Write-Host "  3. 复制 tabonie 扩展的 ID（32 位字母）"
-    Write-Host "  4. 重新运行：pwsh -File install.ps1 -ExtensionId <扩展ID>"
-    exit 1
+    throw "扩展 ID 为空；正常情况下不应出现，请重新下载安装包"
 }
 
 $ExtensionId = $ExtensionId.Trim().ToLowerInvariant()
@@ -91,4 +89,12 @@ if (-not (Test-Path $emulationPath)) {
 New-ItemProperty -Path $emulationPath -Name "TabonieHost.exe" -Value 11001 -PropertyType DWord -Force | Out-Null
 
 Write-Host ""
-Write-Host "安装完成。若浏览器正在运行，请完全退出后重新打开再使用。"
+Write-Host "安装完成。"
+Write-Host ""
+Write-Host "接下来："
+Write-Host "  1. 打开 chrome://extensions（Edge 为 edge://extensions），把 tabonie 的 zip 拖进去，"
+Write-Host "     或点「加载已解压的扩展程序」选择解压出来的目录"
+Write-Host "  2. 完全退出浏览器（任务管理器确认没有残留进程），再重新打开"
+Write-Host ""
+Write-Host "扩展 ID 固定为：$ExtensionId"
+Write-Host "若浏览器已经在运行，必须先重启，否则读不到本地服务。"
