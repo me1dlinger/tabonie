@@ -28,6 +28,14 @@ using System.Web.Script.Serialization;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
+// 程序集信息：发版时只改这几行。
+// 宿主没有自带版本号时 exe 属性里显示 0.0.0.0，用户无法确认装的是哪一版。
+[assembly: System.Reflection.AssemblyTitle("tabonie host")]
+[assembly: System.Reflection.AssemblyProduct("tabonie")]
+[assembly: System.Reflection.AssemblyDescription("tabonie 本地服务：在浏览器内容区覆盖 IE 内核窗口")]
+[assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.1.0.0")]
+
 namespace Tabonie
 {
     internal static class Program

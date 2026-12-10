@@ -57,7 +57,7 @@ export function buildRulesSection(section, ctx) {
     if (!rules.length) {
       listEl.append(
         createEmptyState({
-          icon: "filter",
+          icon: icon("filter", { size: 20 }),
           text: "暂无规则",
           hint: "在上方输入地址或表达式添加",
         }),
@@ -304,7 +304,7 @@ export function buildRulesSection(section, ctx) {
     bypassClearAll.hidden = bypass.length === 0;
     bypassList.replaceChildren();
     if (!bypass.length) {
-      bypassList.append(createEmptyState({ icon: "clock", text: "暂无跳过记录" }));
+      bypassList.append(createEmptyState({ icon: icon("clock", { size: 20 }), text: "暂无跳过记录" }));
       return;
     }
     for (const host of bypass) {

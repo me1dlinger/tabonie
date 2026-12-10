@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "tabonie",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2WmPoaYHm7GKoBizI8SKofFnyjup2jZ1HBwb7r0TiC6Y8Pxk679rmpT5cTxyVNhKDklqXsyco6fly6Bzo3vDrwZSnxKbgoXm9T+LYF3xVHPVUiWP+rV/D6D8v25C/NhBpBeIj/NaH84rzs12Px9ImJcdTKX5DTzVQTzmid0Z2ha2NhuPrqm9wrlqkT8kXbWo/Xw+2MAfJdzK0shHD/eLoNWn7JDy/BC3ZT4DYcOpicZsmpf37PakR5gVHnxc5ZY2YdGRXaPQaNBH+pOzD6z6ndN6Gl9XQRk8uzTeerkwKVgjrG5+ySC7G6QDK3rNlpR3KnKD4rLj9R/WuF4NmQ3sUQIDAQAB",
   "description": "在浏览器中调用 IE 内核打开网页，兼容旧版企业系统、网银与内网平台。",
   "minimum_chrome_version": "116",

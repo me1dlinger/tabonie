@@ -40,18 +40,14 @@ IE 模式依赖 Windows 自带的 Trident 内核，因此本项目只能在 Wind
 ### 2. 安装本地服务
 
 从 [Releases](https://github.com/me1dlinger/tabonie/releases) 下载 `tabonie-host-xxx.zip`，
-解压到任意目录，然后**双击解压目录里的 `安装.cmd`**。
+解压到任意目录，然后**双击解压目录里的 `install.cmd`**。
 
 脚本会把宿主注册到当前用户（Chrome、Edge、Chromium 三处），无需管理员权限，
 也无需任何参数或输入。脚本已内置扩展 ID。
 
-从源码使用同理：在 `native/` 目录双击 `安装.cmd`；若目录里还没有
+从源码使用同理：在 `native/` 目录双击 `install.cmd`；若目录里还没有
 `TabonieHost.exe`，脚本会自动调用 `build.ps1` 编译（只依赖系统自带的
 .NET Framework 4.x）。
-
-### 3. 重启浏览器
-
-完全退出浏览器进程（任务管理器里确认没有残留），再重新打开。
 
 ---
 

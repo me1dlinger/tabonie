@@ -1,7 +1,7 @@
 ﻿# install.ps1 —— 注册 tabonie 本地宿主
 #
 # 用法：直接运行即可，无需参数。
-#   双击同目录的 安装.cmd（推荐，自动绕过执行策略）
+#   双击同目录的 install.cmd（推荐，自动绕过执行策略）
 #   或：powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1
 #
 # 扩展 ID 已按 manifest.json 的 key 固定下来，所以这里写成默认值：
@@ -26,7 +26,7 @@ $manifestPath = Join-Path $root "host-manifest.generated.json"
 $exePath = Join-Path $root "TabonieHost.exe"
 
 if (-not (Test-Path $exePath)) {
-    throw "未找到 TabonieHost.exe，请先运行同目录的 build.ps1（或双击 安装.cmd）"
+    throw "未找到 TabonieHost.exe，请先运行同目录的 build.ps1（或双击 install.cmd）"
 }
 if (-not (Test-Path $templatePath)) {
     throw "未找到 host-manifest.json 模板"

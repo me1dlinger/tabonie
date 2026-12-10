@@ -26,6 +26,24 @@ export const HOST_STATUS = Object.freeze({
   FAILED: "failed",
 });
 
+/**
+ * 把浏览器返回的英文连接错误转成可展示的中文。
+ *
+ * chrome.runtime.lastError 的原文会直接进界面（"Specified native messaging host
+ * not found." 之类），界面上不该出现英文，这里按常见情形归并；
+ * 认不出来的保留原文，至少不丢信息。
+ * @param {unknown} message 原始错误
+ * @returns {string} 中文描述
+ */
+const humanizeError = (message) => {
+  const text = String(message ?? "").trim();
+  if (!text) return "";
+  if (/not found|not installed/i.test(text)) return "未找到本地服务程序";
+  if (/forbidden|access to the specified/i.test(text)) return "本地服务与扩展不匹配";
+  if (/not allowed|denied|failed to start/i.test(text)) return "无法启动本地服务";
+  return text;
+};
+
 /** 排队消息上限，超出时丢弃最旧的坐标类消息 */
 const QUEUE_LIMIT = 4;
 
@@ -101,8 +119,9 @@ export class HostBridge {
     }
   }
 
-  #setStatus(status, detail = "") {
+  #setStatus(status, rawDetail = "") {
     if (this.#status === status) return;
+    const detail = humanizeError(rawDetail);
     this.#status = status;
     this.#lastError = detail;
     for (const handler of this.#statusListeners) {
@@ -158,7 +177,8 @@ export class HostBridge {
 
       if (detail) {
         this.#setStatus(HOST_STATUS.MISSING, detail);
-        this.#emit(HOST_EVENT.EXIT, { reason: detail });
+        // 会话状态里也会带上这句描述，同样不该出现英文原文
+        this.#emit(HOST_EVENT.EXIT, { reason: humanizeError(detail) });
       } else {
         this.#setStatus(HOST_STATUS.FAILED, "本地服务连接已断开");
         this.#emit(HOST_EVENT.EXIT, { reason: "断线" });

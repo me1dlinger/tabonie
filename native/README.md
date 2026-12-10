@@ -14,12 +14,12 @@
 
 ## 安装步骤
 
-**双击本目录的 `安装.cmd` 即可**，无需参数、无需管理员权限。它会：
+**双击本目录的 `install.cmd` 即可**，无需参数、无需管理员权限。它会：
 
 1. 若目录里还没有 `TabonieHost.exe`，自动调用 `build.ps1` 编译；
 2. 调用 `install.ps1` 注册宿主（扩展 ID 已内置，不需要手工查找）。
 
-脚本结束时会提示重启浏览器。下面是脚本实际做的事，供排查参考。
+下面是脚本实际做的事，供排查参考。
 
 ### 编译
 
@@ -42,7 +42,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 -ExtensionId <32位ID>
 ```
 
-### 注册宿主（安装.cmd 会自动执行）
+### 注册宿主（install.cmd 会自动执行）
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1
@@ -59,10 +59,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1
 同时按 `host-manifest.json` 模板生成 `host-manifest.generated.json`，
 写入扩展 ID 与本机 exe 绝对路径；模板本身保持干净，可直接入库。
 
-### 重启浏览器
-
-必须完全退出浏览器进程再重新打开（Chrome 可在任务管理器确认无残留进程），
-否则浏览器不会重新读取 Native Messaging 注册表。
 
 ## 验证
 
